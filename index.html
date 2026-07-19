@@ -139,8 +139,9 @@
   <section>
     <h2>Business experience</h2>
     <p class="hint">Most recent first, no gaps in the timeline. Add multiple roles under one
-       employer to show progression. Company descriptor only if the firm is not widely known —
-       include scale (AUM, turnover, headcount, deal size).</p>
+       employer to show progression — and a separate block if you were there twice, non-continuously
+       (a spring internship one year, a summer the next). A return offer goes in the job title,
+       not in a bullet.</p>
     <div id="exp"></div>
     <button class="add" onclick="addExp()">+ Add employer</button>
   </section>
@@ -201,11 +202,14 @@ function meter(t){
   if(!n) return ['',''];
   const issues=[];
   if(n<105) issues.push('too short');
-  else if(n>205) issues.push('too long');
+  else if(n>240) issues.push('too long');
+  else if(n>205) issues.push('slightly long');
   if(WEAK.test(t.trim())) issues.push('weak opener');
   if(BANNED.test(t)) issues.push('filler');
   if(FIRST.test(t)) issues.push('first person');
   if(!/\d/.test(t)) issues.push('no number');
+  if(/\d[\d,.]*\s?[MB]\b/.test(t)) issues.push("use lower-case m/b");
+  if((t.match(/,/g)||[]).length>=6) issues.push('task list, not an achievement');
   const cls = issues.some(i=>i==='too long'||i==='weak opener'||i==='filler'||i==='first person')
             ? 'bd' : issues.length ? 'wn' : 'ok';
   return [cls, n+' · '+(issues.length?issues.join(', '):'good')];
@@ -251,8 +255,8 @@ function addExp(d={}){
        <div><label>Country</label><input class="x-k" value="${d.country||''}"></div>
      </div>
    </div>
-   <label>Company / team descriptor <span style="font-weight:400">— only if not widely known; include scale</span></label>
-   <input class="x-d" placeholder="Mid-market private equity firm, EURO 2.4b AUM, 14 portfolio companies" value="${d.descriptor||''}">
+   <label>Company / team descriptor <span style="font-weight:400">— if the firm is well known, describe the <b>team</b> instead: recruiters know the bank, not your desk. Include scale either way.</span></label>
+   <input class="x-d" placeholder="Infrastructure Debt — EURO 12b AUM across brownfield energy and transport" value="${d.descriptor||''}">
    <div class="roles"></div>
    <button class="add addrole" style="margin-top:10px">+ Add role at this employer</button>`;
   b.querySelector('.del').onclick=()=>{b.remove();budget();};
@@ -372,8 +376,17 @@ function budget(){
   const iss=[];
   const totalBullets=d.experience.flatMap(c=>c.roles||[]).flatMap(r=>r.bullets||[]).length;
   if(d.email && !/london\.edu$/i.test(d.email)) iss.push(['wn','Use your @london.edu address']);
-  d.education.forEach(e=>{const m=/GMAT[:\s]*(\d{3})/.exec(e.lines.join(' '));
-    if(m&&+m[1]<720) iss.push(['bd','GMAT '+m[1]+' — LBS says only include if 720+']);});
+  // GMAT Focus uses a different scale (ends in 5); Classic ends in 0. 645 Focus ~ 720 Classic.
+  const STRICT=/Investment Banking|Private Equity/.test(d.sector);
+  d.education.forEach(e=>{
+    const txt=e.lines.join(' ');
+    let m; const re=/GMAT(?:\s+(Focus|Classic))?[^0-9]{0,12}(\d{3})/gi;
+    while((m=re.exec(txt))){
+      const focus=(m[1]||'').toLowerCase()==='focus' || (!m[1] && +m[2]%10===5);
+      const floor = focus ? (STRICT?655:645) : (STRICT?730:720);
+      if(+m[2]<floor) iss.push(['bd',(focus?'GMAT Focus ':'GMAT ')+m[2]+' — below the '+floor+' threshold, leave it off']);
+      else if(focus && !m[1]) iss.push(['wn','Label it "GMAT Focus: '+m[2]+'" — the Focus scale differs from Classic']);
+    }});
   const addT=d.additional.map(a=>a.label+' '+a.text).join(' ');
   if(/office|powerpoint|\bexcel\b.*office/i.test(addT)) iss.push(['bd','Remove Microsoft Office']);
   if(d.additional.length && !/native|fluent|basic/i.test(addT))

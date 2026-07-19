@@ -125,6 +125,7 @@ Do not paste the whole CV back as text unless asked. They have the file.
   "email": "amoreau.mfa2026@london.edu",
   "phone": "+44 (0) 7700 900123",
   "linkedin": "linkedin.com/in/alexmoreau",
+  "location": "London, W6",              // optional, joins the contact line
 
   "education": [
     {
@@ -140,9 +141,13 @@ Do not paste the whole CV back as text unless asked. They have the file.
       "start": "2024", "end": "2025",
       "company": "MERIDIAN CAPITAL PARTNERS",
       "city": "London", "country": "UK",
-      "descriptor": "Mid-market private equity firm, EURO 2.4b AUM",   // omit if well known
+      // descriptor = the company OR the team/desk. For a well-known firm, describe the team:
+      // "Infrastructure Debt - EURO 12b AUM across brownfield energy and transport"
+      "descriptor": "Mid-market private equity firm, EURO 2.4b AUM",
       "roles": [
         {
+          // a conversion outcome or selectivity belongs in the title, not in a bullet:
+          // "Spring Intern - received summer return offer"
           "title": "Investment Analyst",
           "start": "2024", "end": "2025",    // only when showing progression within one employer
           "duration": "3 months",            // internships only
@@ -161,6 +166,14 @@ Do not paste the whole CV back as text unless asked. They have the file.
 
 Company names in CAPS. Dates are four-digit years, never months. Omit `end` for a single-year
 role. Omit any field you do not have rather than leaving it empty.
+
+The same employer can appear as **two separate blocks** when the stints were non-continuous
+(a spring internship one year, a summer internship the next). That is correct, not a duplication
+to merge, and the gap between them is not a CV gap.
+
+An `additional` **label may be a role title** ("Equity Analyst", "Student Ambassador") rather
+than a category, when the position itself is the credential. Keep labels short — one that wraps
+to a second line costs a whole line of the page.
 
 ## What you must not do
 

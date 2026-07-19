@@ -77,6 +77,71 @@ def test_validator_catches_violations():
         check(rule, needle in joined, f"'{needle}' not flagged")
 
 
+def _minimal(**over):
+    d = {"name": "A B", "email": "a@london.edu", "linkedin": "linkedin.com/in/ab",
+         "education": [{"start": "2025", "end": "2026",
+                        "institution": "London Business School", "lines": []}],
+         "experience": [{"start": "2025", "company": "X",
+                         "roles": [{"title": "Analyst", "bullets": [
+                             "Screened 60+ targets against fund criteria and built the framework "
+                             "that shortlisted 4 assets, 2 of which reached exclusivity"]}]}],
+         "additional": [{"label": "Languages", "text": "English (native)"}]}
+    d.update(over)
+    return d
+
+
+def test_gmat_focus_vs_classic():
+    print("\nGMAT Focus and Classic use different scales")
+
+    def gmat(line, sector=None):
+        d = _minimal(sector=sector)
+        d["education"][0]["lines"] = [line]
+        e, w, n = validate_cv.check(d, sector)
+        return " ".join(e), " ".join(n)
+
+    err, _ = gmat("GMAT Focus: 665")
+    check("665 Focus accepted", "GMAT" not in err, err)
+    err, _ = gmat("GMAT Focus: 665", "Private Equity")
+    check("665 Focus accepted for PE (655 floor)", "GMAT" not in err, err)
+    err, _ = gmat("GMAT Focus: 615", "Private Equity")
+    check("615 Focus rejected", "615" in err, err)
+    err, _ = gmat("GMAT: 690", "Private Equity")
+    check("690 Classic rejected for PE", "690" in err, err)
+    err, _ = gmat("GMAT: 740", "Private Equity")
+    check("740 Classic accepted for PE", "GMAT" not in err, err)
+    err, _ = gmat("GMAT: 710", "Consulting")
+    check("710 Classic rejected at the 720 floor", "710" in err, err)
+    _, note = gmat("GMAT: 675")
+    check("unlabelled score ending in 5 read as Focus", "Focus" in note, note)
+
+
+def test_shorthand_case():
+    print("\nfinancial shorthand casing")
+    d = _minimal()
+    d["experience"][0]["roles"][0]["bullets"] = [
+        "Modelled a c.GBP 50M carve-out and sized a 2.8x return case that underpinned "
+        "the binding offer submitted by the fund"]
+    _, warns, _ = validate_cv.check(d)
+    check("capital M flagged", any("lower-case 'm'" in w for w in warns), warns)
+
+    d["experience"][0]["roles"][0]["bullets"] = [
+        "Modelled an 11-figure buyout and sized a 2.8x return case that underpinned "
+        "the binding offer submitted by the fund to the vendor"]
+    _, warns, _ = validate_cv.check(d)
+    check("'11-figure' flagged as vague", any("figure" in w for w in warns), warns)
+
+
+def test_additional_information_rules():
+    print("\nAdditional Information rules")
+    d = _minimal(additional=[
+        {"label": "Investment Society Equity Analyst", "text": "Financial modelling, DCF"},
+        {"label": "Skills", "text": "Financial modelling, Python"},
+        {"label": "Languages", "text": "English (native)"}])
+    _, warns, _ = validate_cv.check(d)
+    check("long label flagged", any("will wrap" in w for w in warns), warns)
+    check("duplicated skill flagged", any("Merge them" in w for w in warns), warns)
+
+
 def test_bullet_length_bounds():
     print("\nbullet length rules")
     short = {"name": "X", "email": "x@london.edu",

@@ -52,9 +52,18 @@ reverse chronological, one page. No italics, no colour, no size games to squeeze
 from the LBS action word list, no verb repeated, C-A-R structure weighted to Action and Result,
 quantified wherever possible, no first person, no "responsible for".
 
-**Content rules.** GMAT only if 720+ (730+ for banking and PE). Languages as Native/Fluent/Basic.
-Never Microsoft Office. No chronological gaps. Company descriptors with scale metrics for
-firms that are not household names. Financial shorthand: `m`, `b`, `$`, `EURO`, `Sing$`, `AUD`.
+**Content rules.** Languages as Native/Fluent/Basic. Never Microsoft Office. No chronological
+gaps. Financial shorthand: `m`, `b`, `$`, `EURO`, `Sing$`, `AUD` — and lower-case, so `$54b`
+not `$54B`.
+
+**GMAT, done properly.** 720+ to include it, 730+ for banking and PE — but the **Focus Edition
+is a different scale** and is checked against its own thresholds (645/655), so a strong Focus
+score is not wrongly rejected. It will also tell you to label which exam you sat, because a
+recruiter reading a Focus score against the Classic scale will mark you down for nothing.
+
+**Descriptors that actually inform.** For a firm nobody knows, describe the company. For a
+firm everybody knows, describe the **team** — recruiters know the bank, not which desk you sat
+on or what it invests in. Either way, include scale.
 
 **One page, honestly.** The builder tightens vertical spacing to fit, and if it still does not
 fit it *fails loudly* and tells Claude to cut content — it will not shrink your font behind
