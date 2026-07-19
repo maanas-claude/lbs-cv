@@ -3,9 +3,12 @@ __pycache__/
 .pytest_cache/
 .DS_Store
 Thumbs.db
-*.docx.pdf
+.~lock.*#
 /out/
 cv.json
 *.tmp
 .venv/
 venv/
+
+# stray working files that are not part of this project
+Privacy_Cleanup_Tracker.xlsx

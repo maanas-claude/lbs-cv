@@ -16,9 +16,7 @@ SKIP = {"__pycache__", ".DS_Store", ".pytest_cache"}
 
 
 def build(out_path):
-    if os.path.exists(out_path):
-        os.remove(out_path)
-    n = 0
+    n = 0  # ZIP_DEFLATED in "w" mode truncates any existing file in place
     with zipfile.ZipFile(out_path, "w", zipfile.ZIP_DEFLATED) as z:
         for dirpath, dirnames, filenames in os.walk(SRC):
             dirnames[:] = [d for d in dirnames if d not in SKIP]
@@ -40,7 +38,8 @@ def main():
     skill_path = os.path.join(DIST, "lbs-cv.skill")
     n, size = build(skill_path)
     zip_path = os.path.join(DIST, "lbs-cv.zip")
-    shutil.copyfile(skill_path, zip_path)
+    with open(skill_path, "rb") as src, open(zip_path, "wb") as dst:
+        shutil.copyfileobj(src, dst)
 
     print(f"packaged {n} files")
     print(f"  {skill_path}  ({size/1024:.1f} KB)   <- install button in Claude Desktop / Cowork")
