@@ -142,6 +142,51 @@ def test_additional_information_rules():
     check("duplicated skill flagged", any("Merge them" in w for w in warns), warns)
 
 
+def test_consistency_is_all_or_nothing():
+    print("\ncross-CV consistency")
+    good_bullet = ("Screened 60+ targets against fund criteria and built the framework that "
+                   "shortlisted 4 assets, 2 of which reached exclusivity")
+
+    def two_employers(a_over=None, b_over=None):
+        a = {"start": "2025", "company": "ALPHA CAPITAL", "city": "London", "country": "UK",
+             "descriptor": "PE firm, EURO 2b AUM",
+             "roles": [{"title": "Analyst", "bullets": [good_bullet]}]}
+        b = {"start": "2024", "company": "BETA PARTNERS", "city": "Paris", "country": "France",
+             "descriptor": "Advisory boutique, 25 bankers",
+             "roles": [{"title": "Associate", "bullets": [good_bullet]}]}
+        a.update(a_over or {})
+        b.update(b_over or {})
+        return _minimal(experience=[a, b])
+
+    e, _, _ = validate_cv.check(two_employers())
+    check("consistent CV passes", not e, e)
+
+    e, _, _ = validate_cv.check(two_employers(b_over={"descriptor": ""}))
+    check("partial descriptors error", any("Descriptor lines are inconsistent" in x for x in e), e)
+
+    e, _, _ = validate_cv.check(two_employers(b_over={"city": "", "country": ""}))
+    check("partial locations error", any("City/country shown on" in x for x in e), e)
+
+    e, _, _ = validate_cv.check(two_employers(b_over={"company": "beta partners"}))
+    check("mixed name casing errors", any("casing is mixed" in x for x in e), e)
+
+    e, _, _ = validate_cv.check(two_employers(
+        b_over={"roles": [{"title": "Associate", "bullets": [good_bullet + "."]}]}))
+    check("partial full stops error", any("end with a full stop" in x for x in e), e)
+
+    e, _, _ = validate_cv.check(two_employers(
+        a_over={"roles": [{"title": "Summer Intern", "duration": "8 weeks",
+                           "bullets": [good_bullet]}]},
+        b_over={"roles": [{"title": "Spring Intern", "bullets": [good_bullet]}]}))
+    check("partial internship durations error",
+          any("Duration in brackets" in x for x in e), e)
+
+    d = _minimal(additional=[{"label": "Leadership", "text": "VP Events, PE/VC Club"},
+                             {"text": "Marathon running (PB 3:12)"}])
+    _, w, _ = validate_cv.check(d)
+    check("partial Additional labels warn", any("have a label" in x for x in w), w)
+
+
 def test_bullet_length_bounds():
     print("\nbullet length rules")
     short = {"name": "X", "email": "x@london.edu",

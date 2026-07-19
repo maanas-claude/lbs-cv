@@ -296,14 +296,6 @@ def _check_consistency(data, E, W, N):
     exp = data.get("experience") or []
     edu = data.get("education") or []
 
-    def allnone(items, pred, label, fix, severity=E):
-        present = [i for i in items if pred(i)]
-        if items and present and len(present) != len(items):
-            missing = [i for i in items if not pred(i)]
-            severity(f"Inconsistent {label}: {len(present)} of {len(items)} have it. {fix} "
-                     f"Missing on: {', '.join(missing) if isinstance(missing[0], str) else ''}"
-                     .strip())
-
     # --- descriptors: the big one ---
     names = [str(c.get("company", "?")) for c in exp]
     have = [n for n, c in zip(names, exp) if str(c.get("descriptor", "")).strip()]

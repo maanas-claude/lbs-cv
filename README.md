@@ -65,6 +65,12 @@ recruiter reading a Focus score against the Classic scale will mark you down for
 firm everybody knows, describe the **team** — recruiters know the bank, not which desk you sat
 on or what it invests in. Either way, include scale.
 
+**Consistency, enforced across the whole page.** Descriptors, city/country, internship
+durations, company name casing, role-level years, Additional Information labels, terminal
+punctuation — each is all-or-nothing. A convention applied to three of your four employers is
+worse than not applying it at all: the reader infers you ranked them. The validator fails the
+build on partial application, and the intake form flags it live as you type.
+
 **One page, honestly.** The builder tightens vertical spacing to fit, and if it still does not
 fit it *fails loudly* and tells Claude to cut content — it will not shrink your font behind
 your back.

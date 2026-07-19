@@ -70,6 +70,17 @@ Prune ruthlessly. The one-page constraint means the weakest achievement of each 
 make it. Older and less relevant roles get fewer bullets — two is fine for an internship from
 four years ago.
 
+### Step 3a — sweep for consistency
+
+Before you look at anything else, read the whole CV as a shape. Every convention in
+`lbs-rules.md` §6a is all-or-nothing: descriptors, city/country, internship durations, company
+name casing, role-level years, Additional Information labels, date separators, currency style,
+tense. A convention applied to three of four employers is worse than not applying it at all —
+it reads as a judgement you made about the fourth.
+
+The usual failure is drift: the first employer is written carefully and the last is rushed.
+Check the page bottom-up as well as top-down.
+
 ### Step 4 — education and additional information
 
 Apply `lbs-rules.md` §4 and §6 and the sector playbook. Common corrections you should make
@@ -143,6 +154,7 @@ Do not paste the whole CV back as text unless asked. They have the file.
       "city": "London", "country": "UK",
       // descriptor = the company OR the team/desk. For a well-known firm, describe the team:
       // "Infrastructure Debt - EURO 12b AUM across brownfield energy and transport"
+      // ALL-OR-NOTHING: every employer gets a descriptor, or none does. See lbs-rules.md 6a.
       "descriptor": "Mid-market private equity firm, EURO 2.4b AUM",
       "roles": [
         {

@@ -392,10 +392,24 @@ function budget(){
   if(d.additional.length && !/native|fluent|basic/i.test(addT))
     iss.push(['wn','Label languages Native / Fluent / Basic']);
   if(totalBullets>14) iss.push(['wn',totalBullets+' points — more than one page holds, Claude will cut']);
+
+  // consistency: every convention is all-or-nothing across the whole CV
+  const E=d.experience;
+  const partial=(pred,msg)=>{const k=E.filter(pred).length; if(E.length>1&&k>0&&k<E.length) iss.push(['bd',msg+' — '+k+' of '+E.length+', make it all or none']);};
+  partial(c=>(c.descriptor||'').trim(),'Descriptor on only some employers');
+  partial(c=>c.city||c.country,'Location on only some employers');
+  partial(c=>c.company&&c.company===c.company.toUpperCase(),'Company name CAPS inconsistent');
+  const interns=E.flatMap(c=>c.roles||[]).filter(r=>/intern|summer|spring|placement/i.test(r.title||''));
+  const wd=interns.filter(r=>(r.duration||'').trim()).length;
+  if(interns.length>1&&wd>0&&wd<interns.length)
+    iss.push(['bd','Duration on only '+wd+' of '+interns.length+' internships — make it all or none']);
+  const lab=d.additional.filter(a=>(a.label||'').trim()).length;
+  if(d.additional.length>1&&lab>0&&lab<d.additional.length)
+    iss.push(['wn','Additional Information: '+lab+' of '+d.additional.length+' entries labelled']);
   d.experience.forEach(c=>(c.roles||[]).forEach(r=>{
     if((r.bullets||[]).length>5) iss.push(['wn',(c.company||'role')+': '+r.bullets.length+' points, LBS wants 4–5']);}));
 
-  $('#issues').innerHTML = iss.slice(0,4)
+  $('#issues').innerHTML = iss.slice(0,5)
     .map(([c,t])=>`<li class="${c}">• ${t}</li>`).join('');
 }
 

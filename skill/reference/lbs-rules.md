@@ -100,7 +100,7 @@ Never use first person (I, my, we, our).
 ## 5. Business experience
 
 - Company name in CAPS, then City, Country.
-- **Descriptor line**: one line under the company name. Two distinct uses, and both are valid:
+- **Descriptor line**: one line under the company name. Two valid forms:
   - *Company descriptor* — for organisations that are not widely recognised. Include scale:
     turnover, AUM, headcount, deal or project size.
   - *Team or desk descriptor* — for a well-known firm where the **team** is what signals fit.
@@ -109,6 +109,18 @@ Never use first person (I, my, we, our).
     *"Infrastructure Debt — EURO 12b AUM across brownfield energy and transport"*.
     This is often more valuable than a company descriptor and is the more common case for
     finance applicants. Do not use both lines for one employer; pick the one that adds information.
+- **Descriptors are all-or-nothing across the CV.** Every employer gets one, or none does.
+
+  The Career Centre FAQ says descriptors "do not need to be included for companies who are well
+  recognised", which reads as permission to include them selectively. Do not do that. A CV where
+  two employers have a descriptor and two do not looks unfinished, and worse, it implicitly
+  ranks your own employers — the reader infers that the undescribed ones were assumed obvious
+  and the described ones needed explaining. Neither inference helps you.
+
+  The team-descriptor form resolves this cleanly: **every role has a team**, so you can always
+  fill the line with something informative, even at a household-name firm. Consistency and the
+  FAQ are compatible once you stop thinking of the line as "explain the company" and start
+  thinking of it as "tell me where you actually sat".
 - Use a **generic job title** ("Associate") rather than a narrow internal one
   ("Financial Planning Associate"), unless the specific title is relevant to the target role.
 - Several roles at one employer: show each title with its own years to demonstrate progression.
@@ -151,6 +163,33 @@ This section is strategic, not filler. It is where the recruiter decides you are
 - Include sector-relevant certifications, courses and conferences — especially if you are switching in.
 - Avoid repeating information already in the experience section.
 
+## 6a. Consistency (read the CV as a whole, not entry by entry)
+
+A recruiter scans the page as a shape before reading a word of it. Anything applied to some
+entries but not others registers as sloppiness — or, worse, as a judgement you made about your
+own employers. **Every convention below is all-or-nothing across the entire CV.**
+
+| Convention | Rule |
+|---|---|
+| Descriptor line | Every employer, or none |
+| City, Country on employers | Every employer, or none |
+| City, Country on education | Every entry, or none |
+| Duration in brackets | Every internship, or none |
+| Company name casing | All CAPS, or none |
+| Role-level years | Every role except the most recent at each employer, or all of them |
+| Additional Information labels | Every entry, or none |
+| Terminal punctuation on bullets | None, always |
+| Date separator | One character throughout — `2024 - 2025`, not a mix of hyphens and dashes |
+| Currency style | One convention — `EURO 50m` throughout, not `EURO 50m` and `£50m` and `$50M` |
+| Serial commas | Pick one and hold it |
+| Verb tense | Past tense throughout, present only for a genuinely current role |
+
+The failure mode is almost always the same: you write the first employer carefully, then get
+tired. Check the page bottom-up as well as top-down — the entries you wrote last are the ones
+that drift.
+
+`validate_cv.py` enforces the first eight of these and will fail the build on them.
+
 ## 7. Financial shorthand
 
 | Meaning | Write |
@@ -184,4 +223,5 @@ and the person gave none, flag it and ask — do not fabricate one.
 - [ ] Languages labelled Native / Fluent / Basic
 - [ ] No Microsoft Office
 - [ ] Sector vocabulary reflected in bullets and Additional Information
+- [ ] **Every convention in §6a applied to every entry, not most of them**
 - [ ] `validate_cv.py` returns zero errors
