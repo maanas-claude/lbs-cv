@@ -141,9 +141,9 @@ This section is strategic, not filler. It is where the recruiter decides you are
   to the one-page rule, so every line must earn its place.
 - **Do not list the same skill twice** under different labels (e.g. a Skills line and a
   Certifications line that both say "financial modelling"). Merge them.
-- Put achievement detail in brackets after each interest: not "Squash", but
-  "Squash (national top 40; university first team, national semi-finalist)". The bracket is
-  what turns a hobby into a talking point.
+- Put achievement detail in brackets after each interest: not "Running", but
+  "Marathon running (3 completed, PB 3:12)". The bracket is what turns a hobby into a
+  talking point.
 - Demonstrate leadership and impact outside the workplace; show drive and achievement even in hobbies.
 - Be specific. "Reading, travelling, music" is worthless. "Half marathon, PB 1:38" is a talking point.
 - **Languages must be labelled Native, Fluent or Basic.** Nothing else.

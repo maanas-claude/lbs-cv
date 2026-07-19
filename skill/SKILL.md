@@ -125,7 +125,7 @@ Do not paste the whole CV back as text unless asked. They have the file.
   "email": "amoreau.mfa2026@london.edu",
   "phone": "+44 (0) 7700 900123",
   "linkedin": "linkedin.com/in/alexmoreau",
-  "location": "London, W6",              // optional, joins the contact line
+  "location": "London, UK",              // optional, joins the contact line
 
   "education": [
     {

@@ -15,20 +15,16 @@ cd "C:\Users\Maanas\Documents\Claude Code\LBS CV Skill"
 Remove-Item .git\index.lock, .git\HEAD.lock -ErrorAction SilentlyContinue
 Remove-Item lbs-cv -Recurse -Force -ErrorAction SilentlyContinue   # leftover empty folder
 
-# 2. commit everything
+# 2. commit the staged changes (the scrub commit could not be finalised in the sandbox)
 git add -A
-git commit -m "Add sample output, publishing notes, packaging fix"
+git commit -m "Scrub identifying details from examples"
 
-# 3. create the repo and push
-gh repo create lbs-cv --public --source=. --remote=origin --push
-```
-
-If you do not have the GitHub CLI, replace step 3 with: create an empty repo on github.com, then
-
-```powershell
-git remote add origin https://github.com/<you>/lbs-cv.git
+# 3. push - the remote is already set to github.com/maanas-claude/lbs-cv
 git push -u origin main
 ```
+
+There are three commits waiting locally plus one staged change. The sandbox has no access to
+your GitHub credentials, so the push has to happen from your machine.
 
 **Before you push**, check `git status` — there is an unrelated `Privacy_Cleanup_Tracker.xlsx`
 sitting in this folder. It is gitignored, but you probably want it somewhere else entirely.
@@ -59,7 +55,23 @@ Consider cutting a GitHub Release so `lbs-cv.skill` has a stable download URL:
 gh release create v1.0.0 dist/lbs-cv.skill --title "LBS CV v1.0.0" --notes "First release"
 ```
 
-## 5. Before you share it widely
+## 5. Decide about `docs/source/` before the repo goes public
+
+That folder contains the LBS Career Centre's own PDFs and the CV template. Redistributing them
+on a public GitHub repo is a different thing from a student holding a copy — it is republication
+of someone else's material, and LBS may reasonably object.
+
+Three options:
+
+1. **Gitignore `docs/source/` and keep it local.** The skill works without it — everything it
+   needs is in `skill/reference/`, which paraphrases rather than reproduces. This is the safe
+   default and costs you nothing.
+2. **Keep `docs/extracted/` only.** Still a reproduction, still a risk, but smaller.
+3. **Ask the Career Centre.** If they are happy, keep both and say so in the README.
+
+I would take option 1 unless you have asked. `skill/reference/` is the part that does the work.
+
+## 6. Before you share it widely
 
 - Run the skill on your own CV end to end and check the output against the LBS annotated example
   in `docs/source/Example CV with comments.pdf`.

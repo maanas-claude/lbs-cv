@@ -268,6 +268,9 @@ def check(data, sector=None):
         W(f"Generic interests without specificity: {', '.join(generic)}. Make them a talking point "
           f"(achievement, level, scale) or drop them.")
 
+    # ---- cross-CV consistency ----
+    _check_consistency(data, E, W, N)
+
     # ---- sector fit ----
     key = _sector_key(sector or data.get("sector"))
     if key in SECTOR_HINTS:
@@ -282,6 +285,93 @@ def check(data, sector=None):
             N(f"Sector vocabulary present: {', '.join(hits[:8])}.")
 
     return errors, warns, notes
+
+
+def _check_consistency(data, E, W, N):
+    """
+    A CV is read as a whole. Anything applied to some entries but not others reads as an
+    oversight at best, and as a ranking of your own employers at worst. Every one of these
+    is all-or-nothing.
+    """
+    exp = data.get("experience") or []
+    edu = data.get("education") or []
+
+    def allnone(items, pred, label, fix, severity=E):
+        present = [i for i in items if pred(i)]
+        if items and present and len(present) != len(items):
+            missing = [i for i in items if not pred(i)]
+            severity(f"Inconsistent {label}: {len(present)} of {len(items)} have it. {fix} "
+                     f"Missing on: {', '.join(missing) if isinstance(missing[0], str) else ''}"
+                     .strip())
+
+    # --- descriptors: the big one ---
+    names = [str(c.get("company", "?")) for c in exp]
+    have = [n for n, c in zip(names, exp) if str(c.get("descriptor", "")).strip()]
+    if exp and have and len(have) != len(exp):
+        without = [n for n, c in zip(names, exp) if not str(c.get("descriptor", "")).strip()]
+        E(f"Descriptor lines are inconsistent: {len(have)} of {len(exp)} employers have one "
+          f"(missing on {', '.join(without)}). Give every employer a descriptor or none at all "
+          f"- a partial set reads as a ranking of your own employers. If a firm is too well "
+          f"known to need one, describe the team or desk instead.")
+
+    # --- company location ---
+    loc = [n for n, c in zip(names, exp) if c.get("city") or c.get("country")]
+    if exp and loc and len(loc) != len(exp):
+        E(f"City/country shown on {len(loc)} of {len(exp)} employers. Show it on all or none.")
+
+    # --- education location ---
+    enames = [str(e.get("institution", "?")) for e in edu]
+    eloc = [n for n, e in zip(enames, edu) if e.get("city") or e.get("country")]
+    if edu and eloc and len(eloc) != len(edu):
+        W(f"City/country shown on {len(eloc)} of {len(edu)} education entries. "
+          f"Show it on all or none.")
+
+    # --- internship durations ---
+    roles = [r for c in exp for r in (c.get("roles") or [])]
+    interns = [r for r in roles
+               if re.search(r"intern|summer|spring|placement", str(r.get("title", "")), re.I)]
+    withdur = [r for r in interns if str(r.get("duration", "")).strip()]
+    if interns and withdur and len(withdur) != len(interns):
+        E(f"Duration in brackets on {len(withdur)} of {len(interns)} internships. "
+          f"LBS wants it on internships - apply it to all of them.")
+
+    # --- company name casing ---
+    caps = [n for n in names if n and n.upper() == n]
+    if names and caps and len(caps) != len(names):
+        E(f"Company name casing is mixed: {len(caps)} of {len(names)} are in CAPS. "
+          f"Pick one and apply it throughout.")
+
+    # --- Additional Information labels ---
+    add = data.get("additional") or []
+    labelled = [a for a in add if isinstance(a, dict) and str(a.get("label", "")).strip()]
+    if add and labelled and len(labelled) != len(add):
+        W(f"{len(labelled)} of {len(add)} Additional Information entries have a label. "
+          f"Label all of them or none - the two-column layout breaks otherwise.")
+
+    # --- bullet terminal punctuation ---
+    bullets = [str(b).strip() for r in roles for b in (r.get("bullets") or []) if str(b).strip()]
+    stops = [b for b in bullets if b.endswith(".")]
+    if bullets and stops and len(stops) != len(bullets):
+        E(f"{len(stops)} of {len(bullets)} bullets end with a full stop. "
+          f"LBS bullets take none - remove them all.")
+
+    # --- role-level dates within a multi-role employer ---
+    for c in exp:
+        rs = c.get("roles") or []
+        if len(rs) > 1:
+            dated = [r for r in rs if str(r.get("start", "")).strip()]
+            if dated and len(dated) != len(rs) - 1 and len(dated) != len(rs):
+                W(f"{c.get('company','?')}: some roles carry years and others do not. "
+                  f"Date every role except the most recent (its dates are implied by the "
+                  f"employer line), or date them all.")
+
+    # --- date range style ---
+    spans = [(c.get("start"), c.get("end")) for c in exp if c.get("start")]
+    ranged = [s for s in spans if s[1] and s[1] != s[0]]
+    single = [s for s in spans if not s[1] or s[1] == s[0]]
+    if ranged and single:
+        N(f"{len(single)} single-year and {len(ranged)} multi-year entries. That is fine if "
+          f"the short roles really were within one year - just check it is accurate.")
 
 
 def _check_gmat(line, strict, E, W, N):
