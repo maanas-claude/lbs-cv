@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LBS CV Intake</title>
+<style>
+  :root{
+    --ink:#111; --mut:#666; --line:#d8d8d8; --bg:#fbfbfa; --card:#fff;
+    --ok:#1a7f4b; --warn:#9a6b00; --bad:#b3261e; --acc:#0a2342;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;
+       color:var(--ink);background:var(--bg)}
+  header{background:var(--acc);color:#fff;padding:22px 20px}
+  header h1{margin:0;font-size:19px;letter-spacing:.3px}
+  header p{margin:6px 0 0;font-size:13px;opacity:.8;max-width:70ch}
+  .wrap{max-width:960px;margin:0 auto;padding:20px 20px 140px}
+  section{background:var(--card);border:1px solid var(--line);border-radius:8px;
+          padding:18px;margin:16px 0}
+  h2{font-size:14px;text-transform:uppercase;letter-spacing:.8px;margin:0 0 4px;color:var(--acc)}
+  .hint{font-size:12.5px;color:var(--mut);margin:0 0 14px}
+  label{display:block;font-size:12px;font-weight:600;color:var(--mut);margin:10px 0 3px}
+  input,textarea,select{width:100%;padding:8px 10px;border:1px solid var(--line);
+    border-radius:5px;font:inherit;font-size:14px;background:#fff;color:var(--ink)}
+  textarea{resize:vertical;min-height:60px}
+  input:focus,textarea:focus,select:focus{outline:2px solid var(--acc);outline-offset:-1px}
+  .grid{display:grid;gap:10px}
+  .g2{grid-template-columns:1fr 1fr}
+  .g3{grid-template-columns:1fr 1fr 1fr}
+  .g4{grid-template-columns:90px 90px 1fr 1fr}
+  @media(max-width:640px){.g2,.g3,.g4{grid-template-columns:1fr}}
+  .block{border:1px solid var(--line);border-left:3px solid var(--acc);
+         border-radius:6px;padding:14px;margin:12px 0;background:#fdfdfd}
+  .block .block{border-left-color:#9bb0c9;background:#fff}
+  .rowhead{display:flex;justify-content:space-between;align-items:center;gap:10px}
+  .rowhead strong{font-size:12px;text-transform:uppercase;letter-spacing:.6px;color:var(--mut)}
+  button{font:inherit;cursor:pointer;border-radius:5px;border:1px solid var(--line);
+         background:#fff;padding:6px 12px;font-size:13px}
+  button:hover{background:#f0f0ef}
+  .add{border-color:var(--acc);color:var(--acc);font-weight:600}
+  .del{border-color:#e6c9c6;color:var(--bad)}
+  .bul{display:flex;gap:8px;align-items:flex-start;margin:8px 0}
+  .bul textarea{min-height:52px}
+  .meter{font-size:11.5px;white-space:nowrap;width:112px;padding-top:6px;font-variant-numeric:tabular-nums}
+  .ok{color:var(--ok)}.wn{color:var(--warn)}.bd{color:var(--bad)}
+  footer{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--line);
+         padding:12px 20px;display:flex;gap:10px;align-items:center;flex-wrap:wrap;
+         box-shadow:0 -2px 12px rgba(0,0,0,.06)}
+  footer .spacer{flex:1}
+  .primary{background:var(--acc);color:#fff;border-color:var(--acc);font-weight:600;padding:9px 18px}
+  .primary:hover{background:#153a63}
+  #budget{font-size:12.5px;color:var(--mut)}
+  #budget b{font-variant-numeric:tabular-nums}
+  #issues{font-size:12.5px;max-height:120px;overflow:auto;margin:0;padding:0;list-style:none}
+  #issues li{padding:2px 0}
+  dialog{border:1px solid var(--line);border-radius:8px;max-width:min(760px,92vw);padding:0}
+  dialog header{padding:14px 18px}
+  dialog .body{padding:18px}
+  textarea#out{width:100%;height:300px;font:12px/1.45 ui-monospace,Menlo,Consolas,monospace}
+  .tip{background:#f4f7fb;border:1px solid #dbe5f0;border-radius:6px;padding:10px 12px;
+       font-size:12.5px;color:#33465e;margin:0 0 14px}
+</style>
+</head>
+<body>
+<header>
+  <h1>London Business School — CV intake</h1>
+  <p>Fill this in with the raw facts. Claude rewrites the bullets to the LBS C-A-R standard,
+     tailors them to your sector, and builds the one-page LBS-formatted Word file.
+     Nothing you type leaves this page — it runs entirely in your browser.</p>
+</header>
+
+<div class="wrap">
+
+  <div class="tip">
+    <b>How to use:</b> fill in → <b>Copy JSON for Claude</b> → paste into Claude with the
+    <code>lbs-cv</code> skill installed and say “build my LBS CV”.
+    Write bullets as messily as you like — Claude rewrites them. Include every number you have.
+  </div>
+
+  <section>
+    <h2>Target</h2>
+    <p class="hint">Everything else is tailored to this. Pick the role you are actually applying for.</p>
+    <div class="grid g2">
+      <div>
+        <label>Sector</label>
+        <select id="sector">
+          <option>Investment Banking – Advisory</option>
+          <option>Investment Banking – Global Markets</option>
+          <option>Private Equity</option>
+          <option>Venture Capital</option>
+          <option>Asset Management</option>
+          <option>Hedge Funds</option>
+          <option>Consulting</option>
+          <option>Private Wealth Management</option>
+          <option>Real Estate</option>
+          <option>Technology</option>
+          <option>FinTech</option>
+          <option>Consumer Goods</option>
+          <option>Energy</option>
+          <option>Healthcare</option>
+          <option>Industrials</option>
+          <option>Media</option>
+          <option>Retail / Luxury</option>
+          <option>Social Impact</option>
+        </select>
+      </div>
+      <div>
+        <label>Paper size</label>
+        <select id="paper">
+          <option value="A4">A4 — LBS standard, use this for the CV book and VMock</option>
+          <option value="Letter">Letter — US applications</option>
+        </select>
+      </div>
+    </div>
+    <label>Target firm or job description (optional)</label>
+    <textarea id="jd" placeholder="Paste a job description here and Claude will mirror its terminology — LBS calls this the last 20%."></textarea>
+  </section>
+
+  <section>
+    <h2>Personal details</h2>
+    <p class="hint">The LBS header is name, then email, phone and a customised LinkedIn URL.</p>
+    <div class="grid g2">
+      <div><label>Full name</label><input id="name" placeholder="Alex Moreau"></div>
+      <div><label>LBS email</label><input id="email" placeholder="amoreau.mfa2026@london.edu"></div>
+      <div><label>Phone</label><input id="phone" placeholder="+44 (0) 7700 900123"></div>
+      <div><label>LinkedIn URL</label><input id="linkedin" placeholder="linkedin.com/in/alexmoreau"></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Education</h2>
+    <p class="hint">LBS first, then reverse chronological. Years only. GMAT only if 720+
+       (730+ for banking and PE). No Microsoft Office anywhere.</p>
+    <div id="edu"></div>
+    <button class="add" onclick="addEdu()">+ Add education</button>
+  </section>
+
+  <section>
+    <h2>Business experience</h2>
+    <p class="hint">Most recent first, no gaps in the timeline. Add multiple roles under one
+       employer to show progression. Company descriptor only if the firm is not widely known —
+       include scale (AUM, turnover, headcount, deal size).</p>
+    <div id="exp"></div>
+    <button class="add" onclick="addExp()">+ Add employer</button>
+  </section>
+
+  <section>
+    <h2>Additional information</h2>
+    <p class="hint">Leadership and impact outside work, and who you are as a person. Be specific —
+       “half marathon, PB 1:38” beats “running”. Languages must be Native / Fluent / Basic.</p>
+    <div id="add"></div>
+    <button class="add" onclick="addAdd()">+ Add line</button>
+  </section>
+
+  <section>
+    <h2>Anything else</h2>
+    <p class="hint">Context that does not fit above — career change story, gaps to explain,
+       achievements you are unsure about, numbers you are not certain of.</p>
+    <textarea id="notes" style="min-height:90px"></textarea>
+  </section>
+</div>
+
+<footer>
+  <div>
+    <div id="budget">One-page budget: <b id="bpct">0%</b> <span id="bnote"></span></div>
+    <ul id="issues"></ul>
+  </div>
+  <div class="spacer"></div>
+  <button onclick="save()">Save draft</button>
+  <button onclick="load()">Load draft</button>
+  <button onclick="download_()">Download JSON</button>
+  <button class="primary" onclick="show()">Copy JSON for Claude</button>
+</footer>
+
+<dialog id="dlg">
+  <header><h1 style="font-size:15px;margin:0">Paste this into Claude</h1></header>
+  <div class="body">
+    <p style="margin:0 0 10px;font-size:13px;color:var(--mut)">
+      Say: <b>“Build my LBS CV from this”</b> and paste the block below.</p>
+    <textarea id="out" readonly></textarea>
+    <div style="margin-top:12px;display:flex;gap:8px">
+      <button class="primary" onclick="copy()">Copy to clipboard</button>
+      <button onclick="dlg.close()">Close</button>
+      <span id="copied" style="align-self:center;font-size:13px;color:var(--ok)"></span>
+    </div>
+  </div>
+</dialog>
+
+<script>
+const $=s=>document.querySelector(s), el=(t,c,h)=>{const e=document.createElement(t);
+  if(c)e.className=c; if(h!==undefined)e.innerHTML=h; return e;};
+
+/* ---------- bullet meter: LBS wants 1.5-2 lines ~ 110-200 chars ---------- */
+const WEAK=/^(responsible|worked|helped|assisted|involved|participated|tasked|handled|supported|was|did|acted)\b/i;
+const BANNED=/(responsible for|duties included|in charge of|tasked with|successfully|various|several|team player|proven track record)/i;
+const FIRST=/\b(I|my|me|we|our|us)\b/;
+
+function meter(t){
+  const n=t.trim().length;
+  if(!n) return ['',''];
+  const issues=[];
+  if(n<105) issues.push('too short');
+  else if(n>205) issues.push('too long');
+  if(WEAK.test(t.trim())) issues.push('weak opener');
+  if(BANNED.test(t)) issues.push('filler');
+  if(FIRST.test(t)) issues.push('first person');
+  if(!/\d/.test(t)) issues.push('no number');
+  const cls = issues.some(i=>i==='too long'||i==='weak opener'||i==='filler'||i==='first person')
+            ? 'bd' : issues.length ? 'wn' : 'ok';
+  return [cls, n+' · '+(issues.length?issues.join(', '):'good')];
+}
+
+function bindMeter(ta,span){
+  const f=()=>{const [c,txt]=meter(ta.value); span.className='meter '+c; span.textContent=txt; budget();};
+  ta.addEventListener('input',f); f();
+}
+
+/* ---------- education ---------- */
+function addEdu(d={}){
+  const b=el('div','block');
+  b.innerHTML=`
+   <div class="rowhead"><strong>Education</strong><button class="del">Remove</button></div>
+   <div class="grid g4" style="margin-top:8px">
+     <div><label>From</label><input class="e-s" placeholder="2025" value="${d.start||''}"></div>
+     <div><label>To</label><input class="e-e" placeholder="2026" value="${d.end||''}"></div>
+     <div><label>Institution</label><input class="e-i" placeholder="London Business School" value="${d.institution||''}"></div>
+     <div class="grid g2" style="grid-template-columns:1fr 1fr">
+       <div><label>City</label><input class="e-c" value="${d.city||''}"></div>
+       <div><label>Country</label><input class="e-k" value="${d.country||''}"></div>
+     </div>
+   </div>
+   <label>Detail lines (one per line)</label>
+   <textarea class="e-l" placeholder="Reading for Masters in Financial Analysis; GMAT 740&#10;Electives: Private Equity and Venture Capital, Valuation&#10;LBS Merit Scholarship, GBP 15,000">${(d.lines||[]).join('\n')}</textarea>`;
+  b.querySelector('.del').onclick=()=>{b.remove();budget();};
+  b.querySelectorAll('input,textarea').forEach(i=>i.addEventListener('input',budget));
+  $('#edu').appendChild(b); budget();
+}
+
+/* ---------- experience ---------- */
+function addExp(d={}){
+  const b=el('div','block');
+  b.innerHTML=`
+   <div class="rowhead"><strong>Employer</strong><button class="del">Remove</button></div>
+   <div class="grid g4" style="margin-top:8px">
+     <div><label>From</label><input class="x-s" placeholder="2024" value="${d.start||''}"></div>
+     <div><label>To</label><input class="x-e" placeholder="2025" value="${d.end||''}"></div>
+     <div><label>Company</label><input class="x-n" placeholder="MERIDIAN CAPITAL PARTNERS" value="${d.company||''}"></div>
+     <div class="grid" style="grid-template-columns:1fr 1fr;gap:10px">
+       <div><label>City</label><input class="x-c" value="${d.city||''}"></div>
+       <div><label>Country</label><input class="x-k" value="${d.country||''}"></div>
+     </div>
+   </div>
+   <label>Company / team descriptor <span style="font-weight:400">— only if not widely known; include scale</span></label>
+   <input class="x-d" placeholder="Mid-market private equity firm, EURO 2.4b AUM, 14 portfolio companies" value="${d.descriptor||''}">
+   <div class="roles"></div>
+   <button class="add addrole" style="margin-top:10px">+ Add role at this employer</button>`;
+  b.querySelector('.del').onclick=()=>{b.remove();budget();};
+  b.querySelector('.addrole').onclick=()=>addRole(b.querySelector('.roles'));
+  b.querySelectorAll('input').forEach(i=>i.addEventListener('input',budget));
+  $('#exp').appendChild(b);
+  (d.roles&&d.roles.length?d.roles:[{}]).forEach(r=>addRole(b.querySelector('.roles'),r));
+  budget();
+}
+
+function addRole(host,d={}){
+  const r=el('div','block');
+  r.innerHTML=`
+   <div class="rowhead"><strong>Role</strong><button class="del">Remove role</button></div>
+   <div class="grid g4" style="margin-top:8px">
+     <div><label>From <span style="font-weight:400">(if showing progression)</span></label><input class="r-s" value="${d.start||''}"></div>
+     <div><label>To</label><input class="r-e" value="${d.end||''}"></div>
+     <div><label>Job title</label><input class="r-t" placeholder="Investment Analyst" value="${d.title||''}"></div>
+     <div><label>Duration <span style="font-weight:400">(internships)</span></label><input class="r-d" placeholder="3 months" value="${d.duration||''}"></div>
+   </div>
+   <label>Key responsibilities and achievements <span style="font-weight:400">— one per box, raw is fine, include every number</span></label>
+   <div class="buls"></div>
+   <button class="add addbul" style="margin-top:6px">+ Add point</button>`;
+  r.querySelector('.del').onclick=()=>{r.remove();budget();};
+  const buls=r.querySelector('.buls');
+  r.querySelector('.addbul').onclick=()=>addBul(buls);
+  r.querySelectorAll('input').forEach(i=>i.addEventListener('input',budget));
+  host.appendChild(r);
+  (d.bullets&&d.bullets.length?d.bullets:['','','',''])
+    .forEach(t=>addBul(buls,t));
+  budget();
+}
+
+function addBul(host,val=''){
+  const row=el('div','bul');
+  const ta=el('textarea'); ta.value=val;
+  ta.placeholder='What was the challenge, what did you do, what was the quantified result?';
+  const m=el('span','meter'); const x=el('button','del','×');
+  x.onclick=()=>{row.remove();budget();};
+  row.append(ta,m,x); host.appendChild(row); bindMeter(ta,m);
+}
+
+/* ---------- additional ---------- */
+function addAdd(d={}){
+  const b=el('div','block');
+  b.innerHTML=`<div class="grid" style="grid-template-columns:200px 1fr auto;gap:10px;align-items:end">
+     <div><label>Label</label><input class="a-l" placeholder="Leadership" value="${d.label||''}"></div>
+     <div><label>Text</label><input class="a-t" placeholder="VP Events, LBS PE/VC Club; organised a 200-attendee buyout conference" value="${d.text||''}"></div>
+     <button class="del">Remove</button></div>`;
+  b.querySelector('.del').onclick=()=>{b.remove();budget();};
+  b.querySelectorAll('input').forEach(i=>i.addEventListener('input',budget));
+  $('#add').appendChild(b); budget();
+}
+
+/* ---------- collect ---------- */
+function collect(){
+  const d={paper:$('#paper').value, sector:$('#sector').value,
+    name:$('#name').value.trim(), email:$('#email').value.trim(),
+    phone:$('#phone').value.trim(), linkedin:$('#linkedin').value.trim(),
+    education:[], experience:[], additional:[]};
+
+  $('#edu').querySelectorAll(':scope > .block').forEach(b=>{
+    const g=s=>b.querySelector(s).value.trim();
+    const e={start:g('.e-s'),end:g('.e-e'),institution:g('.e-i'),city:g('.e-c'),country:g('.e-k'),
+      lines:b.querySelector('.e-l').value.split('\n').map(s=>s.trim()).filter(Boolean)};
+    if(e.institution) d.education.push(e);
+  });
+
+  $('#exp').querySelectorAll(':scope > .block').forEach(b=>{
+    const g=s=>b.querySelector(s).value.trim();
+    const c={start:g('.x-s'),end:g('.x-e'),company:g('.x-n'),city:g('.x-c'),
+      country:g('.x-k'),descriptor:g('.x-d'),roles:[]};
+    b.querySelectorAll('.roles > .block').forEach(r=>{
+      const h=s=>r.querySelector(s).value.trim();
+      const role={title:h('.r-t'),start:h('.r-s'),end:h('.r-e'),duration:h('.r-d'),
+        bullets:[...r.querySelectorAll('.bul textarea')].map(t=>t.value.trim()).filter(Boolean)};
+      Object.keys(role).forEach(k=>{if(role[k]===''||(Array.isArray(role[k])&&!role[k].length))delete role[k];});
+      if(role.title||role.bullets) c.roles.push(role);
+    });
+    Object.keys(c).forEach(k=>{if(c[k]===''){delete c[k];}});
+    if(c.company) d.experience.push(c);
+  });
+
+  $('#add').querySelectorAll(':scope > .block').forEach(b=>{
+    const l=b.querySelector('.a-l').value.trim(), t=b.querySelector('.a-t').value.trim();
+    if(t) d.additional.push({label:l,text:t});
+  });
+
+  const jd=$('#jd').value.trim(), n=$('#notes').value.trim();
+  if(jd) d.target_job_description=jd;
+  if(n) d.notes=n;
+  return d;
+}
+
+/* ---------- one-page budget + live issues ---------- */
+function budget(){
+  const d=collect();
+  const CPL=d.paper==='Letter'?122:118, AVAIL=d.paper==='Letter'?66:71;
+  let lines=2;
+  if(d.education.length) lines+=1.6;
+  if(d.experience.length) lines+=1.6;
+  if(d.additional.length) lines+=1.6;
+  d.education.forEach(e=>lines+=1+e.lines.length);
+  d.experience.forEach(c=>{
+    lines+=1+(c.descriptor?1:0);
+    (c.roles||[]).forEach(r=>{lines+=1;(r.bullets||[]).forEach(b=>lines+=Math.max(1,Math.ceil(b.length/(CPL-12))));});
+  });
+  d.additional.forEach(a=>lines+=Math.max(1,Math.ceil(((a.label||'')+' '+a.text).length/(CPL-12))));
+
+  const pct=Math.round(lines/AVAIL*100);
+  $('#bpct').textContent=pct+'%';
+  $('#bpct').className = pct>108?'bd':pct>96?'wn':'ok';
+  $('#bnote').textContent = pct>108 ? '— over one page, cut content'
+                          : pct>96 ? '— tight, Claude will compress'
+                          : pct<55 ? '— room for more detail' : '';
+
+  const iss=[];
+  const totalBullets=d.experience.flatMap(c=>c.roles||[]).flatMap(r=>r.bullets||[]).length;
+  if(d.email && !/london\.edu$/i.test(d.email)) iss.push(['wn','Use your @london.edu address']);
+  d.education.forEach(e=>{const m=/GMAT[:\s]*(\d{3})/.exec(e.lines.join(' '));
+    if(m&&+m[1]<720) iss.push(['bd','GMAT '+m[1]+' — LBS says only include if 720+']);});
+  const addT=d.additional.map(a=>a.label+' '+a.text).join(' ');
+  if(/office|powerpoint|\bexcel\b.*office/i.test(addT)) iss.push(['bd','Remove Microsoft Office']);
+  if(d.additional.length && !/native|fluent|basic/i.test(addT))
+    iss.push(['wn','Label languages Native / Fluent / Basic']);
+  if(totalBullets>14) iss.push(['wn',totalBullets+' points — more than one page holds, Claude will cut']);
+  d.experience.forEach(c=>(c.roles||[]).forEach(r=>{
+    if((r.bullets||[]).length>5) iss.push(['wn',(c.company||'role')+': '+r.bullets.length+' points, LBS wants 4–5']);}));
+
+  $('#issues').innerHTML = iss.slice(0,4)
+    .map(([c,t])=>`<li class="${c}">• ${t}</li>`).join('');
+}
+
+/* ---------- output / persistence ---------- */
+const dlg=$('#dlg');
+function show(){ $('#out').value=JSON.stringify(collect(),null,2); $('#copied').textContent=''; dlg.showModal(); }
+function copy(){ const t=$('#out'); t.select(); navigator.clipboard.writeText(t.value)
+  .then(()=>$('#copied').textContent='Copied — paste into Claude')
+  .catch(()=>{document.execCommand('copy');$('#copied').textContent='Copied';}); }
+function download_(){ const d=collect();
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(new Blob([JSON.stringify(d,null,2)],{type:'application/json'}));
+  a.download=(d.name||'lbs')+'-cv.json'; a.click(); }
+function save(){ localStorage.setItem('lbscv',JSON.stringify(collect())); alert('Draft saved in this browser.'); }
+function load(){ const r=localStorage.getItem('lbscv'); if(!r) return alert('No saved draft.'); hydrate(JSON.parse(r)); }
+
+function hydrate(d){
+  $('#paper').value=d.paper||'A4'; if(d.sector)$('#sector').value=d.sector;
+  ['name','email','phone','linkedin'].forEach(k=>$('#'+k).value=d[k]||'');
+  $('#jd').value=d.target_job_description||''; $('#notes').value=d.notes||'';
+  $('#edu').innerHTML='';$('#exp').innerHTML='';$('#add').innerHTML='';
+  (d.education||[]).forEach(addEdu); (d.experience||[]).forEach(addExp); (d.additional||[]).forEach(addAdd);
+  if(!(d.education||[]).length) addEdu({institution:'London Business School'});
+  if(!(d.experience||[]).length) addExp();
+  if(!(d.additional||[]).length) ['Leadership','Interests','Languages'].forEach(l=>addAdd({label:l}));
+  budget();
+}
+
+/* first paint */
+addEdu({institution:'London Business School',city:'London',country:'UK'});
+addEdu();
+addExp();
+['Leadership','Interests','Languages'].forEach(l=>addAdd({label:l}));
+budget();
+</script>
+</body>
+</html>

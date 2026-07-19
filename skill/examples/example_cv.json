@@ -1,0 +1,77 @@
+{
+  "paper": "A4",
+  "sector": "Private Equity",
+  "name": "Alex Moreau",
+  "email": "amoreau.mfa2026@london.edu",
+  "phone": "+44 (0) 7700 900123",
+  "linkedin": "linkedin.com/in/alexmoreau",
+  "education": [
+    {
+      "start": "2025",
+      "end": "2026",
+      "institution": "London Business School",
+      "city": "London",
+      "country": "UK",
+      "lines": [
+        "Reading for Masters in Financial Analysis; GMAT 740",
+        "Electives: Private Equity and Venture Capital, Valuation, Corporate Restructuring",
+        "Awarded LBS Merit Scholarship (GBP 15,000), one of 12 awards across a cohort of 180"
+      ]
+    },
+    {
+      "start": "2021",
+      "end": "2024",
+      "institution": "University of Warwick",
+      "city": "Coventry",
+      "country": "UK",
+      "lines": [
+        "BSc Economics, First Class Honours (top 5% of cohort); Dean's List 2023"
+      ]
+    }
+  ],
+  "experience": [
+    {
+      "start": "2024",
+      "end": "2025",
+      "company": "MERIDIAN CAPITAL PARTNERS",
+      "city": "London",
+      "country": "UK",
+      "descriptor": "Mid-market private equity firm, EURO 2.4b AUM, 14 portfolio companies across business services",
+      "roles": [
+        {
+          "title": "Investment Analyst",
+          "bullets": [
+            "Screened 60+ business services targets against fund criteria and built the screening framework that shortlisted 4 assets, 2 of which progressed to exclusivity",
+            "Built the LBO model for a EURO 180m carve-out of a facilities management business, sizing a 2.8x MOIC base case that underpinned the final binding offer",
+            "Led commercial due diligence workstream with two advisers, identifying EURO 6m of recurring cost savings that were written into the value creation plan",
+            "Drafted the 30-page investment committee memorandum and presented the pricing sensitivities directly to three partners, securing approval to proceed"
+          ]
+        }
+      ]
+    },
+    {
+      "start": "2023",
+      "company": "GOLDCREST & CO",
+      "city": "London",
+      "country": "UK",
+      "descriptor": "Independent M&A advisory boutique, 25 bankers, EURO 400m median deal size",
+      "roles": [
+        {
+          "title": "Summer Analyst",
+          "duration": "3 months",
+          "bullets": [
+            "Produced DCF and trading comparables valuations for a EURO 320m sell-side software mandate, with the output forming the core of the vendor due diligence pack",
+            "Prepared the management presentation and information memorandum used to approach 40+ strategic and financial buyers, generating 11 first-round bids"
+          ]
+        }
+      ]
+    }
+  ],
+  "additional": [
+    {"label": "Investing", "text": "Manage a personal GBP 20,000 equity portfolio focused on European industrials; 18% annualised return since 2022; finalist, LBS Stock Pitch Competition 2026"},
+    {"label": "Leadership", "text": "VP Events, LBS Private Equity and Venture Capital Club; organised a 200-attendee buyout conference with speakers from four megafunds"},
+    {"label": "Training", "text": "Completed Wall Street Prep LBO and M&A modelling certification (2024)"},
+    {"label": "Interests", "text": "Competitive rowing (bow seat, university first eight, BUCS silver 2023); classical piano, Grade 8 distinction"},
+    {"label": "Languages", "text": "English (native), French (fluent), German (basic)"}
+  ]
+}
